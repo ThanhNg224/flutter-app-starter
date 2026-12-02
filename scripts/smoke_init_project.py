@@ -56,7 +56,17 @@ def check_clone(clone: Path, build: bool) -> None:
     before = tree_digest(clone)
     run([*command, "--dry-run"], clone)
     require(tree_digest(clone) == before, "Dry-run changed archived source files")
+    target = clone / "android/app/src/main/kotlin/org/example/smokeflutter/MainActivity.kt"
+    target.parent.mkdir(parents=True)
+    target.write_text("// Existing activity\n", encoding="utf-8")
+    before_collision = tree_digest(clone)
+    result = subprocess.run(command, cwd=clone, capture_output=True, text=True)
+    require(result.returncode == 1 and "Target activity" in result.stdout and "already exists" in result.stdout,
+            f"Initializer did not reject the existing target activity: {result.stdout}{result.stderr}")
+    require(tree_digest(clone) == before_collision, "Initializer modified files after an activity collision")
+    target.unlink()
     run(command, clone)
+    require(target.is_file(), "MainActivity was not relocated")
     require("name: smoke_flutter_app" in text(clone, "pubspec.yaml"), "Dart package was not renamed")
     require('applicationId = "org.example.smokeflutter"' in text(clone, "android/app/build.gradle.kts"), "Android app ID is stale")
     require("org.example.smokeflutter" in text(clone, "ios/Runner.xcodeproj/project.pbxproj"), "iOS bundle identity is stale")
