@@ -392,8 +392,12 @@ class TestRefactoringOperations(unittest.TestCase):
         )
         current = detect_current_state(self.root)
 
-        with self.assertRaises(FileExistsError):
+        gradle = self.root / "android" / "app" / "build.gradle.kts"
+        before = gradle.read_bytes()
+        with self.assertRaisesRegex(FileExistsError, "Target activity .* already exists"):
             refactor_android(self.root, current, cfg)
+        self.assertEqual(gradle.read_bytes(), before)
+        self.assertEqual(target_path.read_text(encoding="utf-8"), "// Existing file")
 
     def test_clean_samples(self):
         # Create sample folders

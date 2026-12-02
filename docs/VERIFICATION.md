@@ -30,7 +30,7 @@ Use Python 3.12+ for archive tooling.
 
 `python3 scripts/smoke_init_project.py` reads committed `HEAD` via `git archive` and checks initialization in temporary copies. Use `--repo <path> --revision <ref>` to check another committed input. Uncommitted edits are not archive proof; validate intended edits in an isolated snapshot repository before committing to the source repository.
 
-One app/package/bundle rename removes posts/catalog samples and retains the app shell and auth slice. Dry-run content checks run where the initializer supports dry-run. No fake Gradle launcher is used.
+One app/package/bundle rename removes posts/catalog samples and retains the app shell and auth slice. Dry-run content checks run where the initializer supports dry-run. The smoke also checks that a pre-existing Android activity at the target package aborts initialization without modifying files. No fake Gradle launcher is used.
 
 Every PR runs this rename smoke without a native build. `python3 scripts/smoke_init_project.py --build` adds one real build/check in the temporary clone. It is also available through the existing CI workflow's manual `initializer_build` input, disabled by default. Existing CI jobs remain unchanged in name and coverage.
 

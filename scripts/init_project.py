@@ -368,11 +368,29 @@ def refactor_dart_and_flutter(root: Path, current: dict[str, str], cfg: ProjectC
             replace_in_file(loc_file, r"'Flutter Core Base'", f"'{new_app}'", cfg.dry_run)
 
 
+def plan_android_activity_move(
+    root: Path, old_bundle: str, new_bundle: str
+) -> Optional[tuple[Path, Path]]:
+    """Use the current Android namespace to identify the starter's MainActivity."""
+    kotlin_dir = root / "android" / "app" / "src" / "main" / "kotlin"
+    if not kotlin_dir.is_dir():
+        return None
+
+    src = kotlin_dir / Path(*old_bundle.split(".")) / "MainActivity.kt"
+    dst = kotlin_dir / Path(*new_bundle.split(".")) / "MainActivity.kt"
+    if src != dst and (dst.exists() or dst.is_symlink()):
+        raise FileExistsError(f"Target activity {dst.relative_to(root)} already exists.")
+    if not src.is_file():
+        raise FileNotFoundError(f"MainActivity for the current namespace is missing: {src.relative_to(root)}.")
+    return src, dst
+
+
 def refactor_android(root: Path, current: dict[str, str], cfg: ProjectConfig) -> None:
     """Refactor Android package, applicationId, app_name, and MainActivity."""
     old_bundle = current["bundle_id"]
     new_bundle = cfg.bundle_id
     new_app = cfg.app_name
+    activity_move = plan_android_activity_move(root, old_bundle, new_bundle)
 
     gradle_file = root / "android" / "app" / "build.gradle.kts"
     if gradle_file.is_file():
@@ -381,24 +399,10 @@ def refactor_android(root: Path, current: dict[str, str], cfg: ProjectConfig) ->
         replace_in_file(gradle_file, r'resValue\("string",\s*"app_name",\s*"[^"]*?\s+Dev"\)', f'resValue("string", "app_name", "{new_app} Dev")', cfg.dry_run)
         replace_in_file(gradle_file, r'resValue\("string",\s*"app_name",\s*"[^"]*?(?<!\sDev)"\)', f'resValue("string", "app_name", "{new_app}")', cfg.dry_run)
 
-    # Relocate MainActivity.kt
-    kotlin_dir = root / "android" / "app" / "src" / "main" / "kotlin"
-    if kotlin_dir.is_dir():
-        # Find MainActivity.kt
-        main_activities = list(kotlin_dir.rglob("MainActivity.kt"))
-        if main_activities:
-            src_activity = main_activities[0]
-            dst_activity = kotlin_dir / Path(*new_bundle.split(".")) / "MainActivity.kt"
-
-            # Check collision before moving
-            if src_activity != dst_activity and dst_activity.exists():
-                raise FileExistsError(f"Target activity path already exists: {dst_activity}")
-
-            # Update package statement
-            replace_in_file(src_activity, r"^package\s+[a-zA-Z0-9_.]+", f"package {new_bundle}", cfg.dry_run)
-
-            # Move file
-            safe_move(src_activity, dst_activity, root, cfg.dry_run)
+    if activity_move is not None:
+        src, dst = activity_move
+        replace_in_file(src, r"^package\s+[a-zA-Z0-9_.]+", f"package {new_bundle}", cfg.dry_run)
+        safe_move(src, dst, root, cfg.dry_run)
 
 
 def refactor_ios_and_macos(root: Path, current: dict[str, str], cfg: ProjectConfig) -> None:
@@ -1005,16 +1009,12 @@ def main() -> int:
     if not cfg.dry_run and not check_git_clean(root, cfg.force):
         return 1
 
-    # Pre-flight collision check
-    kotlin_dir = root / "android" / "app" / "src" / "main" / "kotlin"
-    if kotlin_dir.is_dir():
-        main_activities = list(kotlin_dir.rglob("MainActivity.kt"))
-        if main_activities:
-            src_activity = main_activities[0]
-            dst_activity = kotlin_dir / Path(*cfg.bundle_id.split(".")) / "MainActivity.kt"
-            if src_activity != dst_activity and dst_activity.exists():
-                log_error(f"Collision detected: Target activity {dst_activity.relative_to(root)} already exists. Aborting.")
-                return 1
+    # Validate the activity move before editing any Dart or platform files.
+    try:
+        plan_android_activity_move(root, current["bundle_id"], cfg.bundle_id)
+    except OSError as e:
+        log_error(f"{e} Aborting.")
+        return 1
 
     if cfg.clean_samples:
         home_screen_file = root / "lib" / "features" / "home" / "presentation" / "home_screen.dart"

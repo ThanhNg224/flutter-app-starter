@@ -45,3 +45,8 @@ Use Conventional Commits format:
 2. **Logical Atomic Commits:** Group related changes together logically; avoid unorganized blobs.
 3. **Pre-commit Verification:** Use the applicable risk level and commands in [Verification](VERIFICATION.md) before committing.
 4. **Disk Hygiene:** `make setup` installs a `pre-push` hook (`.githooks/pre-push`) that auto-runs `flutter clean` once `build/` + `.dart_tool/` exceed 2GiB, so local build caches don't grow unbounded. Run `make hooks-install` manually if you skipped `make setup`.
+
+
+### 4. Dependency Updates
+
+Dependabot still opens update PRs, but merges are manual. Merge only after the PR's CI verifies the initializer and passes analysis/tests, Android release, iOS simulator, and Web builds. Restore automatic merging only after GitHub requires those CI checks on `main` so a failed or missing check blocks the merge.
