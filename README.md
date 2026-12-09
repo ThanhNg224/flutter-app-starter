@@ -6,6 +6,18 @@ A Flutter application starter using Feature-First Clean Architecture, Riverpod G
 
 Use Flutter >=3.47.0 (Dart >=3.13.0), Python 3.12+, JDK 21, and Android SDK API 37 for Android builds. iOS builds also need the native Apple toolchain.
 
+## Quick Start
+
+From the root of a fresh clone, select a device or emulator and run the sample:
+
+```bash
+make codegen
+make verify
+make run-dev
+```
+
+`make codegen` prepares dependencies and generated sources without installing Git hooks. To start your own app, follow [Initialize](#initialize).
+
 ## Initialize
 
 Clone into your new project directory, then preview and initialize:
@@ -36,6 +48,13 @@ make run-prod
 ```
 
 Add features using [the feature guide](docs/FEATURE_TEMPLATE.md).
+
+## What CI checks
+
+On pushes and PRs, [GitHub Actions](.github/workflows/ci.yml) runs initializer smoke checks,
+`make ci`, an Android release build, and a web build. The unsigned iOS Simulator build runs
+on PRs targeting `main` or when triggered manually. The default initializer smoke checks
+renaming; enable `initializer_build` in a manual run to also build/check the renamed app.
 
 ## Further reading
 
