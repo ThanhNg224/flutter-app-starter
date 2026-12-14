@@ -29,17 +29,21 @@ class PostsScreen extends ConsumerWidget {
     }
   }
 
-  void _showCreateBottomSheet(BuildContext context, WidgetRef ref) {
-    AppBottomSheet.show<void>(
+  Future<void> _showCreateBottomSheet(BuildContext context, WidgetRef ref) async {
+    final created = await AppBottomSheet.show<bool>(
       context: context,
       title: context.l10n.createPostTitle,
       icon: Icons.post_add_rounded,
+      dismissible: false,
       builder: (context) => CreatePostBottomSheet(
         onSubmit: ({required String title, required String body}) {
           return ref.read(postsControllerProvider.notifier).createPost(title: title, body: body);
         },
       ),
     );
+    if (created == true && context.mounted) {
+      AppSnackbar.showSuccess(context, context.l10n.postCreatedSuccessMessage);
+    }
   }
 
   Future<void> _deletePost(BuildContext context, WidgetRef ref, int id) async {
@@ -66,6 +70,7 @@ class PostsScreen extends ConsumerWidget {
       title: l10n.deletePostTitle,
       message: l10n.deletePostConfirmation(post.title),
       primaryLabel: l10n.deleteButton,
+      primaryVariant: ButtonVariant.danger,
       secondaryLabel: l10n.cancelButton,
       onPrimary: () => _deletePost(context, ref, post.id),
     );
@@ -74,7 +79,7 @@ class PostsScreen extends ConsumerWidget {
   Widget _buildEmptyState(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     return Center(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: AppSpacing.pagePadding,
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -108,12 +113,18 @@ class PostsScreen extends ConsumerWidget {
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
-      child: Center(
-        child: TextButton.icon(
-          onPressed: () => ref.read(postsControllerProvider.notifier).loadMore(),
-          icon: const Icon(Icons.refresh_rounded),
-          label: Text(failure.localizedMessage(context.l10n)),
-        ),
+      child: Column(
+        children: [
+          Semantics(
+            liveRegion: true,
+            child: Text(failure.localizedMessage(context.l10n), textAlign: TextAlign.center),
+          ),
+          TextButton.icon(
+            onPressed: () => ref.read(postsControllerProvider.notifier).loadMore(),
+            icon: const Icon(Icons.refresh_rounded),
+            label: Text(context.l10n.retryButton),
+          ),
+        ],
       ),
     );
   }
@@ -150,7 +161,10 @@ class PostsScreen extends ConsumerWidget {
                 items: postsState.items,
                 keyProvider: (post) => ValueKey(post.id),
                 onRefresh: () => _refresh(context, ref),
-                onLoadMore: () => ref.read(postsControllerProvider.notifier).loadMore(),
+                onLoadMore: postsState.paginationFailure == null
+                    ? () => ref.read(postsControllerProvider.notifier).loadMore()
+                    : null,
+                padding: AppSpacing.pagePadding.add(const EdgeInsets.only(bottom: AppSpacing.xxl + AppSpacing.l)),
                 footer: _buildFooter(context, ref, postsState),
                 itemBuilder: (context, post, index) => PostCard(
                   post: post,

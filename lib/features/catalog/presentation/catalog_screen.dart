@@ -11,7 +11,7 @@ import 'package:flutter_core_base/features/catalog/presentation/widgets/feature_
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
-/// Catalog Home Screen showcasing SDK modules
+/// Starter app catalog showcasing runnable examples.
 class CatalogScreen extends ConsumerWidget {
   const CatalogScreen({super.key});
 
@@ -31,34 +31,41 @@ class CatalogScreen extends ConsumerWidget {
           ),
         ],
       ),
-      body: RefreshIndicator(
-        onRefresh: () => ref.read(catalogControllerProvider.notifier).refresh(),
-        child: AsyncValueWidget(
-          value: catalogState,
-          loading: AppShimmerList.new,
-          data: (features) {
-            return ListView(
-              padding: AppSpacing.pagePadding,
-              children: [
-                Text(
-                  l10n.exploreSdkFeaturesTitle,
-                  style: AppTypography.headlineMedium,
-                ),
-                const SizedBox(height: AppSpacing.xs),
-                Text(
-                  l10n.exploreSdkFeaturesSubtitle,
-                  style: AppTypography.bodyMedium.copyWith(color: context.colors.textSecondary),
-                ),
-                const SizedBox(height: AppSpacing.l),
-                ...features.map((feature) {
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: AppSpacing.m),
-                    child: FeatureCard(feature: feature),
-                  );
-                }),
-              ],
-            );
-          },
+      body: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
+          child: RefreshIndicator(
+            onRefresh: () => ref.read(catalogControllerProvider.notifier).refresh(),
+            child: AsyncValueWidget(
+              value: catalogState,
+              loading: AppShimmerList.new,
+              onRetry: () => ref.read(catalogControllerProvider.notifier).refresh(),
+              data: (features) {
+                return ListView(
+                  padding: AppSpacing.pagePadding,
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  children: [
+                    Text(
+                      l10n.exploreSdkFeaturesTitle,
+                      style: AppTypography.headlineMedium,
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      l10n.exploreSdkFeaturesSubtitle,
+                      style: AppTypography.bodyMedium.copyWith(color: context.colors.textSecondary),
+                    ),
+                    const SizedBox(height: AppSpacing.l),
+                    ...features.map((feature) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.m),
+                        child: FeatureCard(feature: feature),
+                      );
+                    }),
+                  ],
+                );
+              },
+            ),
+          ),
         ),
       ),
     );

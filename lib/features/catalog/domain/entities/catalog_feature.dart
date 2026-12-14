@@ -6,6 +6,7 @@ enum FeatureCategory { data, ui, config, security }
 
 abstract class CatalogIconKeys {
   static const String feed = 'feed';
+  static const String account = 'account';
   static const String settings = 'settings';
   static const String architecture = 'architecture';
 }

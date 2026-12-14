@@ -23,11 +23,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Khám phá các module kiến trúc, quản lý trạng thái và Clean Architecture trong dự án base.';
 
   @override
-  String get exploreSdkFeaturesTitle => 'Khám phá các tính năng SDK';
+  String get exploreSdkFeaturesTitle => 'Dùng thử ứng dụng mẫu';
 
   @override
-  String get exploreSdkFeaturesSubtitle =>
-      'Chọn một module tích hợp bên dưới để cấu hình tham số và kiểm thử trực tiếp SDK.';
+  String get exploreSdkFeaturesSubtitle => 'Thử bảng tin mẫu, xem tài khoản hoặc đổi giao diện và ngôn ngữ.';
 
   @override
   String get comingSoon => 'Sắp ra mắt';
@@ -290,4 +289,28 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get enableDemoModeAction => 'Bật chế độ demo';
+
+  @override
+  String get catalogPostsTitle => 'Bài viết và bảng tin';
+
+  @override
+  String get catalogPostsDescription => 'Tạo bài viết mẫu, mở chi tiết và kéo để tải lại.';
+
+  @override
+  String get catalogAccountTitle => 'Tài khoản và phiên đăng nhập';
+
+  @override
+  String get catalogAccountDescription => 'Xem tài khoản đang đăng nhập và quản lý phiên hiện tại.';
+
+  @override
+  String get catalogSettingsTitle => 'Cài đặt và tùy chọn';
+
+  @override
+  String get catalogSettingsDescription => 'Đổi giao diện, ngôn ngữ hoặc cấu hình môi trường phát triển.';
+
+  @override
+  String get catalogArchitectureTitle => 'Tham khảo kiến trúc';
+
+  @override
+  String get catalogArchitectureDescription => 'Cấu trúc theo tính năng với các lớp giao diện, nghiệp vụ và dữ liệu.';
 }

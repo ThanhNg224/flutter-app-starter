@@ -18,6 +18,14 @@ class FeatureCard extends StatelessWidget {
     final l10n = context.l10n;
     final iconColor = feature.isEnabled ? colors.brandAccent : colors.textHint;
 
+    final (title, description) = switch (feature.id) {
+      'posts' => (l10n.catalogPostsTitle, l10n.catalogPostsDescription),
+      'auth' => (l10n.catalogAccountTitle, l10n.catalogAccountDescription),
+      'settings' => (l10n.catalogSettingsTitle, l10n.catalogSettingsDescription),
+      'architecture' => (l10n.catalogArchitectureTitle, l10n.catalogArchitectureDescription),
+      _ => (feature.title, feature.description),
+    };
+
     return AppCard(
       onTap: feature.isEnabled
           ? () {
@@ -63,12 +71,12 @@ class FeatureCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.m),
           Text(
-            feature.title,
+            title,
             style: AppTypography.titleLarge,
           ),
           const SizedBox(height: AppSpacing.xs),
           Text(
-            feature.description,
+            description,
             style: AppTypography.bodyMedium.copyWith(
               color: colors.textSecondary,
             ),
@@ -101,6 +109,7 @@ class FeatureCard extends StatelessWidget {
   }
 
   IconData _iconFor(String iconKey) => switch (iconKey) {
+    CatalogIconKeys.account => Icons.account_circle_outlined,
     CatalogIconKeys.feed => Icons.dynamic_feed_rounded,
     CatalogIconKeys.settings => Icons.tune_rounded,
     CatalogIconKeys.architecture => Icons.architecture_rounded,

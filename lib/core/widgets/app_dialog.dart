@@ -20,6 +20,7 @@ abstract class AppDialog {
         final accent = isSuccess ? ctx.colors.statusSuccess : ctx.colors.statusError;
 
         return AlertDialog(
+          scrollable: true,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSpacing.radiusL)),
           contentPadding: AppSpacing.dialogPadding,
           content: Column(
@@ -55,6 +56,7 @@ abstract class AppDialog {
     required String primaryLabel,
     required VoidCallback onPrimary,
     required String secondaryLabel,
+    ButtonVariant primaryVariant = ButtonVariant.primary,
   }) {
     return showDialog(
       context: context,
@@ -62,6 +64,7 @@ abstract class AppDialog {
         final textTheme = Theme.of(ctx).textTheme;
 
         return AlertDialog(
+          scrollable: true,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(AppSpacing.radiusL)),
           contentPadding: AppSpacing.dialogPadding,
           content: Column(
@@ -75,6 +78,7 @@ abstract class AppDialog {
               const SizedBox(height: AppSpacing.l),
               AppButton(
                 label: primaryLabel,
+                variant: primaryVariant,
                 width: double.infinity,
                 onPressed: () {
                   Navigator.of(ctx).pop();

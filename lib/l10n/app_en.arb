@@ -5,8 +5,8 @@
   "settingsTooltip": "Settings",
   "catalogTitle": "Core Feature Catalog",
   "catalogSubtitle": "Explore integrated architectural modules, state management, and Clean Architecture in this starter base.",
-  "exploreSdkFeaturesTitle": "Explore SDK Features",
-  "exploreSdkFeaturesSubtitle": "Select an integrated module below to configure parameters and trigger live SDK verification.",
+  "exploreSdkFeaturesTitle": "Try the starter app",
+  "exploreSdkFeaturesSubtitle": "Try the sample feed, view your account, or change the theme and language.",
   "comingSoon": "Coming Soon",
 
   "postsFeedTitle": "Posts & Feed Showcase",
@@ -129,5 +129,13 @@
   "signedInAsLabel": "Signed in as",
   "manageSessionLabel": "Manage your session",
   "restoringSessionMessage": "Restoring your session…",
-  "enableDemoModeAction": "Enable demo mode"
+  "enableDemoModeAction": "Enable demo mode",
+  "catalogPostsTitle": "Posts and feed",
+  "catalogPostsDescription": "Create a sample post, open its details, and pull to refresh.",
+  "catalogAccountTitle": "Account and session",
+  "catalogAccountDescription": "See your signed-in account and manage the current session.",
+  "catalogSettingsTitle": "Settings and preferences",
+  "catalogSettingsDescription": "Change the theme and language, or configure the development environment.",
+  "catalogArchitectureTitle": "Architecture reference",
+  "catalogArchitectureDescription": "A feature-first structure with presentation, domain, and data layers."
 }

@@ -29,10 +29,10 @@ class CatalogRepository implements ICatalogRepository {
         CatalogFeature(
           id: 'auth',
           title: 'Authentication & Session',
-          description: 'Login, Keychain-backed session persistence, route guards, and 401 refresh-and-replay.',
-          routePath: RoutePaths.settings,
+          description: 'See your signed-in account and manage the current session.',
+          routePath: RoutePaths.account,
           category: FeatureCategory.config,
-          iconKey: CatalogIconKeys.settings,
+          iconKey: CatalogIconKeys.account,
           tags: ['Auth', 'GoRouter guard', 'Secure storage'],
         ),
         CatalogFeature(
