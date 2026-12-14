@@ -18,6 +18,10 @@ make run-dev
 
 `make codegen` prepares dependencies and generated sources without installing Git hooks. To start your own app, follow [Initialize](#initialize).
 
+`make run-dev` starts in demo mode by default. Use a valid email and a password of at least 6 characters, or `locked@example.com` to try a rejected sign-in. The feed is local and finite; created and deleted posts stay changed across navigation and refresh until the demo data source is recreated. Production does not enable demo mode.
+
+For a UI smoke check, open the feed, publish a post, open its detail, refresh the feed, and then delete it. In Settings, switch to Vietnamese and dark mode. Repeat the publish flow at 320 logical pixels with 200% text and the keyboard open; the form must stay scrollable, and an unsuccessful publish must preserve both fields.
+
 ## Initialize
 
 Clone into your new project directory, then preview and initialize:

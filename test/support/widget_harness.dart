@@ -8,6 +8,8 @@ Widget harness({
   required Widget child,
   Brightness brightness = Brightness.light,
   Locale locale = const Locale('en'),
+  TextScaler? textScaler,
+  bool reduceMotion = false,
 }) {
   return MaterialApp(
     theme: brightness == Brightness.dark ? AppTheme.darkTheme : AppTheme.lightTheme,
@@ -19,6 +21,10 @@ Widget harness({
       GlobalCupertinoLocalizations.delegate,
     ],
     supportedLocales: AppLocalizations.supportedLocales,
+    builder: (context, widget) => MediaQuery(
+      data: MediaQuery.of(context).copyWith(textScaler: textScaler, disableAnimations: reduceMotion),
+      child: widget!,
+    ),
     home: Scaffold(body: child),
   );
 }

@@ -60,6 +60,12 @@ void main() {
         }
       });
 
+      test('${entry.key}: brand accent is readable as text on both surfaces', () {
+        for (final surface in surfaces) {
+          expect(_contrast(colors.brandAccent, surface), greaterThanOrEqualTo(_aaText));
+        }
+      });
+
       test('${entry.key}: body, secondary, and hint text clear AA on every surface', () {
         final isDark = entry.key == 'dark';
         final textColors = {
