@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_core_base/core/theme/app_motion.dart';
 import 'package:flutter_core_base/core/theme/app_semantic_colors.dart';
 import 'package:flutter_core_base/core/theme/app_spacing.dart';
 
@@ -12,14 +13,18 @@ class AppShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    final placeholder = Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
         color: context.colors.track,
         borderRadius: BorderRadius.circular(borderRadius),
       ),
-    ).animate(onPlay: (controller) => controller.repeat()).shimmer(duration: 1200.ms, color: context.colors.surface);
+    );
+    if (AppMotion.isReduced(context)) return placeholder;
+    return placeholder
+        .animate(onPlay: (controller) => controller.repeat())
+        .shimmer(duration: 1200.ms, color: context.colors.surface);
   }
 }
 

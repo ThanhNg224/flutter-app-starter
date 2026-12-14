@@ -6,6 +6,7 @@ abstract class AppColors {
   static const Color primary = Color(0xFF1E56A0);
   static const Color primaryLight = Color(0xFF4376C5);
   static const Color primaryDark = Color(0xFF0F3A70);
+  static const Color brandOnDark = Color(0xFF8BB6FF);
 
   // Secondary & Accents
   static const Color secondary = Color(0xFF2C3E50);

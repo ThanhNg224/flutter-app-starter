@@ -266,6 +266,8 @@ class _AppearanceCard extends ConsumerWidget {
 
     final themeMode = ref.watch(themeModeProvider);
     final locale = ref.watch(localeProvider);
+    final isCompact = MediaQuery.sizeOf(context).width < 420 || MediaQuery.textScalerOf(context).scale(16) > 21;
+    final direction = isCompact ? Axis.vertical : Axis.horizontal;
     final currentLanguageCode = locale?.languageCode ?? Localizations.localeOf(context).languageCode;
 
     return AppCard(
@@ -277,6 +279,7 @@ class _AppearanceCard extends ConsumerWidget {
           SizedBox(
             width: double.infinity,
             child: SegmentedButton<ThemeMode>(
+              direction: direction,
               segments: [
                 ButtonSegment(
                   value: ThemeMode.system,
@@ -304,6 +307,7 @@ class _AppearanceCard extends ConsumerWidget {
           SizedBox(
             width: double.infinity,
             child: SegmentedButton<String>(
+              direction: direction,
               segments: [
                 ButtonSegment(value: 'en', label: Text(l10n.languageEnglish)),
                 ButtonSegment(value: 'vi', label: Text(l10n.languageVietnamese)),
@@ -330,7 +334,8 @@ class _AboutCard extends ConsumerWidget {
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            Text(l10n.sdkVersionLabel),
+            Expanded(child: Text(l10n.sdkVersionLabel)),
+            const SizedBox(width: AppSpacing.s),
             Text(
               'v${config.sdkVersion}',
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),

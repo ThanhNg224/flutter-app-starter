@@ -34,10 +34,10 @@ class FlutterCoreBaseApp extends ConsumerWidget {
       ],
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
-      builder: (context, child) => Stack(
+      builder: (context, child) => Column(
         children: [
-          ?child,
-          const Align(alignment: Alignment.topCenter, child: OfflineBanner()),
+          const OfflineBanner(),
+          if (child != null) Expanded(child: child),
         ],
       ),
     );

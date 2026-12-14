@@ -45,7 +45,7 @@ class AppSemanticColors extends ThemeExtension<AppSemanticColors> {
     textSecondary: AppColors.textSecondaryDark,
     textHint: AppColors.textHintDark,
     border: AppColors.borderDark,
-    brandAccent: AppColors.primaryLight,
+    brandAccent: AppColors.brandOnDark,
     track: AppColors.borderDark,
     statusSuccess: AppColors.successOnDark,
     statusWarning: AppColors.warning,

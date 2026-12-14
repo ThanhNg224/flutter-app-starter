@@ -23,11 +23,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Explore integrated architectural modules, state management, and Clean Architecture in this starter base.';
 
   @override
-  String get exploreSdkFeaturesTitle => 'Explore SDK Features';
+  String get exploreSdkFeaturesTitle => 'Try the starter app';
 
   @override
-  String get exploreSdkFeaturesSubtitle =>
-      'Select an integrated module below to configure parameters and trigger live SDK verification.';
+  String get exploreSdkFeaturesSubtitle => 'Try the sample feed, view your account, or change the theme and language.';
 
   @override
   String get comingSoon => 'Coming Soon';
@@ -290,4 +289,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enableDemoModeAction => 'Enable demo mode';
+
+  @override
+  String get catalogPostsTitle => 'Posts and feed';
+
+  @override
+  String get catalogPostsDescription => 'Create a sample post, open its details, and pull to refresh.';
+
+  @override
+  String get catalogAccountTitle => 'Account and session';
+
+  @override
+  String get catalogAccountDescription => 'See your signed-in account and manage the current session.';
+
+  @override
+  String get catalogSettingsTitle => 'Settings and preferences';
+
+  @override
+  String get catalogSettingsDescription => 'Change the theme and language, or configure the development environment.';
+
+  @override
+  String get catalogArchitectureTitle => 'Architecture reference';
+
+  @override
+  String get catalogArchitectureDescription => 'A feature-first structure with presentation, domain, and data layers.';
 }

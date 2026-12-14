@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_core_base/core/theme/app_semantic_colors.dart';
 import 'package:flutter_core_base/core/theme/app_spacing.dart';
 
 enum ButtonVariant { primary, secondary, outline, danger }
@@ -31,7 +32,7 @@ class AppButton extends StatelessWidget {
       ButtonVariant.primary => (scheme.primary, scheme.onPrimary),
       ButtonVariant.secondary => (scheme.secondary, scheme.onSecondary),
       ButtonVariant.danger => (scheme.error, scheme.onError),
-      ButtonVariant.outline => (Colors.transparent, scheme.primary),
+      ButtonVariant.outline => (Colors.transparent, context.colors.brandAccent),
     };
 
     final child = Row(

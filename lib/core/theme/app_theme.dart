@@ -100,7 +100,7 @@ abstract class AppTheme {
         ),
       ),
       elevatedButtonTheme: _elevatedButtonTheme,
-      outlinedButtonTheme: _outlinedButtonTheme(foreground: AppColors.primaryLight, border: AppColors.primaryLight),
+      outlinedButtonTheme: _outlinedButtonTheme(foreground: AppColors.brandOnDark, border: AppColors.primaryLight),
       inputDecorationTheme: _inputDecorationTheme(
         border: AppColors.controlBorderDark,
         hint: AppColors.textHintDark,

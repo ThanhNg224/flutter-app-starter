@@ -25,13 +25,16 @@ class OfflineBanner extends ConsumerWidget {
           color: context.colors.statusWarning.withValues(alpha: 0.16),
           borderRadius: BorderRadius.circular(AppSpacing.radiusM),
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.wifi_off_rounded, color: context.colors.statusWarning),
-            const SizedBox(width: AppSpacing.s),
-            Expanded(child: Text(context.l10n.offlineBannerMessage)),
-          ],
+        child: Semantics(
+          liveRegion: true,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.wifi_off_rounded, color: context.colors.statusWarning),
+              const SizedBox(width: AppSpacing.s),
+              Expanded(child: Text(context.l10n.offlineBannerMessage)),
+            ],
+          ),
         ),
       ),
     );

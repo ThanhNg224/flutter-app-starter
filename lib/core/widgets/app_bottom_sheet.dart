@@ -13,25 +13,31 @@ abstract class AppBottomSheet {
     String? title,
     IconData? icon,
     bool isScrollControlled = true,
+    bool dismissible = true,
   }) {
     return showModalBottomSheet<T>(
       context: context,
       isScrollControlled: isScrollControlled,
+      isDismissible: dismissible,
+      enableDrag: dismissible,
+      useSafeArea: true,
       backgroundColor: context.colors.surface,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(AppSpacing.radiusXL)),
       ),
-      builder: (sheetContext) => _SheetChrome(title: title, icon: icon, child: builder(sheetContext)),
+      builder: (sheetContext) =>
+          _SheetChrome(title: title, icon: icon, showHandle: dismissible, child: builder(sheetContext)),
     );
   }
 }
 
 class _SheetChrome extends StatelessWidget {
-  const _SheetChrome({required this.title, required this.icon, required this.child});
+  const _SheetChrome({required this.title, required this.icon, required this.showHandle, required this.child});
 
   final String? title;
   final IconData? icon;
   final Widget child;
+  final bool showHandle;
 
   @override
   Widget build(BuildContext context) {
@@ -41,14 +47,16 @@ class _SheetChrome extends StatelessWidget {
       padding: EdgeInsets.only(bottom: bottomInset),
       child: SafeArea(
         top: false,
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.m, vertical: AppSpacing.s),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const _DragHandle(),
-              const SizedBox(height: AppSpacing.m),
+              if (showHandle) ...[
+                const _DragHandle(),
+                const SizedBox(height: AppSpacing.m),
+              ],
               if (title != null) ...[
                 _SheetHeader(title: title!, icon: icon),
                 const SizedBox(height: AppSpacing.m),
@@ -100,7 +108,7 @@ class _SheetHeader extends StatelessWidget {
         IconButton(
           icon: const Icon(Icons.close_rounded),
           tooltip: context.l10n.closeButton,
-          onPressed: () => Navigator.of(context).pop(),
+          onPressed: () => Navigator.of(context).maybePop(),
         ),
       ],
     );

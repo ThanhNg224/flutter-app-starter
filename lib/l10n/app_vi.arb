@@ -5,8 +5,8 @@
   "settingsTooltip": "Cài đặt",
   "catalogTitle": "Danh mục tính năng Core",
   "catalogSubtitle": "Khám phá các module kiến trúc, quản lý trạng thái và Clean Architecture trong dự án base.",
-  "exploreSdkFeaturesTitle": "Khám phá các tính năng SDK",
-  "exploreSdkFeaturesSubtitle": "Chọn một module tích hợp bên dưới để cấu hình tham số và kiểm thử trực tiếp SDK.",
+  "exploreSdkFeaturesTitle": "Dùng thử ứng dụng mẫu",
+  "exploreSdkFeaturesSubtitle": "Thử bảng tin mẫu, xem tài khoản hoặc đổi giao diện và ngôn ngữ.",
   "comingSoon": "Sắp ra mắt",
 
   "postsFeedTitle": "Danh sách bài viết mẫu",
@@ -98,5 +98,13 @@
   "signedInAsLabel": "Đang đăng nhập với",
   "manageSessionLabel": "Quản lý phiên đăng nhập",
   "restoringSessionMessage": "Đang khôi phục phiên đăng nhập…",
-  "enableDemoModeAction": "Bật chế độ demo"
+  "enableDemoModeAction": "Bật chế độ demo",
+  "catalogPostsTitle": "Bài viết và bảng tin",
+  "catalogPostsDescription": "Tạo bài viết mẫu, mở chi tiết và kéo để tải lại.",
+  "catalogAccountTitle": "Tài khoản và phiên đăng nhập",
+  "catalogAccountDescription": "Xem tài khoản đang đăng nhập và quản lý phiên hiện tại.",
+  "catalogSettingsTitle": "Cài đặt và tùy chọn",
+  "catalogSettingsDescription": "Đổi giao diện, ngôn ngữ hoặc cấu hình môi trường phát triển.",
+  "catalogArchitectureTitle": "Tham khảo kiến trúc",
+  "catalogArchitectureDescription": "Cấu trúc theo tính năng với các lớp giao diện, nghiệp vụ và dữ liệu."
 }

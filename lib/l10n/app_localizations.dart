@@ -119,13 +119,13 @@ abstract class AppLocalizations {
   /// No description provided for @exploreSdkFeaturesTitle.
   ///
   /// In en, this message translates to:
-  /// **'Explore SDK Features'**
+  /// **'Try the starter app'**
   String get exploreSdkFeaturesTitle;
 
   /// No description provided for @exploreSdkFeaturesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Select an integrated module below to configure parameters and trigger live SDK verification.'**
+  /// **'Try the sample feed, view your account, or change the theme and language.'**
   String get exploreSdkFeaturesSubtitle;
 
   /// No description provided for @comingSoon.
@@ -619,6 +619,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enable demo mode'**
   String get enableDemoModeAction;
+
+  /// No description provided for @catalogPostsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Posts and feed'**
+  String get catalogPostsTitle;
+
+  /// No description provided for @catalogPostsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a sample post, open its details, and pull to refresh.'**
+  String get catalogPostsDescription;
+
+  /// No description provided for @catalogAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and session'**
+  String get catalogAccountTitle;
+
+  /// No description provided for @catalogAccountDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'See your signed-in account and manage the current session.'**
+  String get catalogAccountDescription;
+
+  /// No description provided for @catalogSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings and preferences'**
+  String get catalogSettingsTitle;
+
+  /// No description provided for @catalogSettingsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the theme and language, or configure the development environment.'**
+  String get catalogSettingsDescription;
+
+  /// No description provided for @catalogArchitectureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Architecture reference'**
+  String get catalogArchitectureTitle;
+
+  /// No description provided for @catalogArchitectureDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A feature-first structure with presentation, domain, and data layers.'**
+  String get catalogArchitectureDescription;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
