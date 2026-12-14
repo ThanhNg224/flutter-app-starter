@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_core_base/core/config/app_config.dart';
 import 'package:flutter_core_base/core/config/app_config_controller.dart';
 import 'package:flutter_core_base/core/config/app_environment.dart';
