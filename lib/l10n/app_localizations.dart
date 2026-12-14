@@ -545,7 +545,7 @@ abstract class AppLocalizations {
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Use the demo credentials below, or point this screen at your own API.'**
+  /// **'Sign in to continue to the feature catalog.'**
   String get loginSubtitle;
 
   /// No description provided for @emailLabel.
@@ -587,7 +587,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoCredentialsHint.
   ///
   /// In en, this message translates to:
-  /// **'Demo: any email signs in. Use locked@example.com to see the failure path.'**
+  /// **'Demo: enter a valid email and a password of at least 6 characters. Use locked@example.com to try a rejected sign-in.'**
   String get demoCredentialsHint;
 
   /// No description provided for @sessionSectionTitle.
@@ -613,6 +613,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Restoring your session…'**
   String get restoringSessionMessage;
+
+  /// No description provided for @enableDemoModeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable demo mode'**
+  String get enableDemoModeAction;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

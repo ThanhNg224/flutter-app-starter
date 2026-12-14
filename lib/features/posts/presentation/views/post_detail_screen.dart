@@ -29,6 +29,7 @@ class PostDetailScreen extends ConsumerWidget {
           constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
           child: AsyncValueWidget<Post>(
             value: postAsync,
+            onRetry: () => ref.invalidate(postDetailControllerProvider(postId)),
             data: (post) {
               return SingleChildScrollView(
                 padding: AppSpacing.pagePadding,

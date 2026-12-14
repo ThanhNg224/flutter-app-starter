@@ -252,7 +252,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loginTitle => 'Sign in';
 
   @override
-  String get loginSubtitle => 'Use the demo credentials below, or point this screen at your own API.';
+  String get loginSubtitle => 'Sign in to continue to the feature catalog.';
 
   @override
   String get emailLabel => 'Email';
@@ -273,7 +273,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logoutButton => 'Sign out';
 
   @override
-  String get demoCredentialsHint => 'Demo: any email signs in. Use locked@example.com to see the failure path.';
+  String get demoCredentialsHint =>
+      'Demo: enter a valid email and a password of at least 6 characters. Use locked@example.com to try a rejected sign-in.';
 
   @override
   String get sessionSectionTitle => 'Session';
@@ -286,4 +287,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get restoringSessionMessage => 'Restoring your session…';
+
+  @override
+  String get enableDemoModeAction => 'Enable demo mode';
 }

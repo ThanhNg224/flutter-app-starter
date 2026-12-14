@@ -15,6 +15,7 @@ class AsyncValueWidget<T> extends StatelessWidget {
   final Widget Function(T data) data;
   final Widget Function(Object error, StackTrace stackTrace)? error;
   final Widget Function()? loading;
+  final VoidCallback? onRetry;
 
   const AsyncValueWidget({
     super.key,
@@ -22,6 +23,7 @@ class AsyncValueWidget<T> extends StatelessWidget {
     required this.data,
     this.error,
     this.loading,
+    this.onRetry,
   });
 
   @override
@@ -60,6 +62,10 @@ class AsyncValueWidget<T> extends StatelessWidget {
                       style: textTheme.bodyMedium,
                       textAlign: TextAlign.center,
                     ),
+                    if (onRetry != null) ...[
+                      const SizedBox(height: AppSpacing.m),
+                      TextButton(onPressed: onRetry, child: Text(context.l10n.retryButton)),
+                    ],
                   ],
                 ),
               ),

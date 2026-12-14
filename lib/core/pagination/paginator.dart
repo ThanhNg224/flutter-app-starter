@@ -40,9 +40,9 @@ class Paginator<T, Id> {
   /// Pass `tracksInFlight: true` for a user-triggered refresh so that
   /// [canLoadMore] refuses to interleave a page request with it. The caller
   /// must then pair it with [endReload] in a `finally` block.
-  int beginReload({bool tracksInFlight = false}) {
+  int beginReload({bool tracksInFlight = false, bool preservePage = false}) {
     ++_pageGeneration;
-    _currentPage = 1;
+    if (!preservePage) _currentPage = 1;
     if (tracksInFlight) ++_reloadsInFlight;
     return ++_reloadGeneration;
   }
