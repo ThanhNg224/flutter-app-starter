@@ -51,7 +51,7 @@ void main() {
       final darkStyle = AppTheme.darkTheme.outlinedButtonTheme.style!;
 
       expect(lightStyle.foregroundColor!.resolve({}), AppColors.primaryDark);
-      expect(darkStyle.foregroundColor!.resolve({}), AppColors.primaryLight);
+      expect(darkStyle.foregroundColor!.resolve({}), AppColors.brandOnDark);
     });
   });
 
@@ -71,7 +71,7 @@ void main() {
       final dark = AppTheme.darkTheme.extension<AppSemanticColors>()!;
 
       expect(light.brandAccent, AppColors.primaryDark);
-      expect(dark.brandAccent, AppColors.primaryLight);
+      expect(dark.brandAccent, AppColors.brandOnDark);
       expect(dark.brandAccent, isNot(light.brandAccent));
     });
 
