@@ -205,6 +205,24 @@ void main() {
       expect(finishedState.items.first.id, 42);
     });
 
+    test('failed refresh keeps rendered items and the next page', () async {
+      fakeRepository.posts = List.generate(10, (i) => Post(id: i + 1, title: 'Post', body: 'Body', userId: 1));
+      await container.read(postsControllerProvider.future);
+      final controller = container.read(postsControllerProvider.notifier);
+
+      fakeRepository.posts = List.generate(10, (i) => Post(id: i + 11, title: 'Post', body: 'Body', userId: 1));
+      await controller.loadMore();
+      expect(container.read(postsControllerProvider).value!.items, hasLength(20));
+
+      fakeRepository.shouldFail = true;
+      expect(await controller.refresh(), isA<ServerFailure>());
+      expect(container.read(postsControllerProvider).value!.items, hasLength(20));
+
+      fakeRepository.shouldFail = false;
+      await controller.loadMore();
+      expect(fakeRepository.lastRequestedPage, 3);
+    });
+
     test('loadMore is ignored while a refresh request is in-flight', () async {
       fakeRepository.posts = List.generate(
         10,
