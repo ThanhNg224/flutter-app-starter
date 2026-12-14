@@ -252,7 +252,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get loginTitle => 'Đăng nhập';
 
   @override
-  String get loginSubtitle => 'Dùng thông tin demo bên dưới, hoặc trỏ màn hình này tới API của bạn.';
+  String get loginSubtitle => 'Đăng nhập để vào danh mục tính năng.';
 
   @override
   String get emailLabel => 'Email';
@@ -273,7 +273,8 @@ class AppLocalizationsVi extends AppLocalizations {
   String get logoutButton => 'Đăng xuất';
 
   @override
-  String get demoCredentialsHint => 'Demo: mọi email đều đăng nhập được. Dùng locked@example.com để xem luồng lỗi.';
+  String get demoCredentialsHint =>
+      'Demo: nhập email hợp lệ và mật khẩu ít nhất 6 ký tự. Dùng locked@example.com để thử lỗi đăng nhập.';
 
   @override
   String get sessionSectionTitle => 'Phiên đăng nhập';
@@ -286,4 +287,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get restoringSessionMessage => 'Đang khôi phục phiên đăng nhập…';
+
+  @override
+  String get enableDemoModeAction => 'Bật chế độ demo';
 }

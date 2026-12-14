@@ -41,18 +41,27 @@ class PostsController extends _$PostsController {
     return repository.getPosts(page: page, limit: _pageSize);
   }
 
-  Future<void> refresh() async {
-    final token = _paginator.beginReload(tracksInFlight: true);
+  Future<Failure?> refresh() async {
+    final token = _paginator.beginReload(tracksInFlight: true, preservePage: true);
     try {
-      if (!state.hasValue) {
+      final previous = state.value;
+      if (previous == null) {
         state = const AsyncValue.loading();
+      } else if (previous.isLoadingMore) {
+        state = AsyncValue.data(previous.copyWith(isLoadingMore: false));
       }
       final result = await _fetchPosts(page: 1);
-      if (_paginator.isReloadStale(token)) return;
+      if (_paginator.isReloadStale(token)) return null;
 
-      state = result.fold(
-        (failure) => AsyncValue.error(failure, StackTrace.current),
-        (items) => AsyncValue.data(_paginator.onFirstPage(items)),
+      return result.fold<Failure?>(
+        (failure) {
+          if (previous == null) state = AsyncValue.error(failure, StackTrace.current);
+          return previous == null ? null : failure;
+        },
+        (items) {
+          state = AsyncValue.data(_paginator.onFirstPage(items));
+          return null;
+        },
       );
     } finally {
       _paginator.endReload();

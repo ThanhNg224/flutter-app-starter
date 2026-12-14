@@ -117,16 +117,17 @@
   },
 
   "loginTitle": "Sign in",
-  "loginSubtitle": "Use the demo credentials below, or point this screen at your own API.",
+  "loginSubtitle": "Sign in to continue to the feature catalog.",
   "emailLabel": "Email",
   "emailHint": "you@example.com",
   "passwordLabel": "Password",
   "passwordHint": "Your password",
   "loginButton": "Sign in",
   "logoutButton": "Sign out",
-  "demoCredentialsHint": "Demo: any email signs in. Use locked@example.com to see the failure path.",
+  "demoCredentialsHint": "Demo: enter a valid email and a password of at least 6 characters. Use locked@example.com to try a rejected sign-in.",
   "sessionSectionTitle": "Session",
   "signedInAsLabel": "Signed in as",
   "manageSessionLabel": "Manage your session",
-  "restoringSessionMessage": "Restoring your session…"
+  "restoringSessionMessage": "Restoring your session…",
+  "enableDemoModeAction": "Enable demo mode"
 }

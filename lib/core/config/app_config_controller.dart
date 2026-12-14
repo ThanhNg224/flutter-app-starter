@@ -3,6 +3,7 @@ import 'package:flutter_core_base/core/config/app_environment.dart';
 import 'package:flutter_core_base/core/config/dev_tools.dart';
 import 'package:flutter_core_base/core/constants/api_endpoints.dart';
 import 'package:flutter_core_base/core/constants/storage_keys.dart';
+import 'package:flutter_core_base/core/errors/app_exception.dart';
 import 'package:flutter_core_base/core/errors/error_handler.dart';
 import 'package:flutter_core_base/core/errors/failure.dart';
 import 'package:flutter_core_base/core/logging/logging.dart';
@@ -93,12 +94,13 @@ class AppConfigController extends _$AppConfigController {
     if (rejection != null) return rejection;
 
     final storage = ref.read(localStorageServiceProvider);
-    await storage.setBool(StorageKeys.mockSdkMode, enabled);
-    final current = state.value;
-    if (current != null) {
-      state = AsyncData(current.copyWith(mockSdkEnabled: enabled));
-    }
-    return const Right(null);
+    return ErrorHandler.guard(() async {
+      if (!await storage.setBool(StorageKeys.mockSdkMode, enabled)) {
+        throw const StorageException(message: 'Could not save demo mode preference');
+      }
+      final current = state.value;
+      if (current != null) state = AsyncData(current.copyWith(mockSdkEnabled: enabled));
+    });
   }
 
   Future<Either<Failure, void>> clearCredentialOverrides() {

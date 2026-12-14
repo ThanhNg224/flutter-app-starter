@@ -86,16 +86,17 @@
   "pageNotFoundMessage": "Không tìm thấy trang: {uri}",
 
   "loginTitle": "Đăng nhập",
-  "loginSubtitle": "Dùng thông tin demo bên dưới, hoặc trỏ màn hình này tới API của bạn.",
+  "loginSubtitle": "Đăng nhập để vào danh mục tính năng.",
   "emailLabel": "Email",
   "emailHint": "ban@example.com",
   "passwordLabel": "Mật khẩu",
   "passwordHint": "Mật khẩu của bạn",
   "loginButton": "Đăng nhập",
   "logoutButton": "Đăng xuất",
-  "demoCredentialsHint": "Demo: mọi email đều đăng nhập được. Dùng locked@example.com để xem luồng lỗi.",
+  "demoCredentialsHint": "Demo: nhập email hợp lệ và mật khẩu ít nhất 6 ký tự. Dùng locked@example.com để thử lỗi đăng nhập.",
   "sessionSectionTitle": "Phiên đăng nhập",
   "signedInAsLabel": "Đang đăng nhập với",
   "manageSessionLabel": "Quản lý phiên đăng nhập",
-  "restoringSessionMessage": "Đang khôi phục phiên đăng nhập…"
+  "restoringSessionMessage": "Đang khôi phục phiên đăng nhập…",
+  "enableDemoModeAction": "Bật chế độ demo"
 }

@@ -29,6 +29,7 @@ class PostDetailScreen extends ConsumerWidget {
           constraints: const BoxConstraints(maxWidth: AppSpacing.maxContentWidth),
           child: AsyncValueWidget<Post>(
             value: postAsync,
+            onRetry: () => ref.invalidate(postDetailControllerProvider(postId)),
             data: (post) {
               return SingleChildScrollView(
                 padding: AppSpacing.pagePadding,
@@ -46,18 +47,20 @@ class PostDetailScreen extends ConsumerWidget {
                                 child: Icon(Icons.person_outline_rounded, color: colors.brandAccent),
                               ),
                               const SizedBox(width: AppSpacing.s),
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    l10n.authorIdLabel(post.userId),
-                                    style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
-                                  ),
-                                  Text(
-                                    l10n.publishedArticleLabel,
-                                    style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
-                                  ),
-                                ],
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      l10n.authorIdLabel(post.userId),
+                                      style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.bold),
+                                    ),
+                                    Text(
+                                      l10n.publishedArticleLabel,
+                                      style: textTheme.bodySmall?.copyWith(color: colors.textSecondary),
+                                    ),
+                                  ],
+                                ),
                               ),
                             ],
                           ),

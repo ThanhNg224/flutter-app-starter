@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_core_base/core/config/app_config.dart';
+import 'package:flutter_core_base/core/config/app_config_controller.dart';
+import 'package:flutter_core_base/core/config/app_environment.dart';
+import 'package:flutter_core_base/core/config/dev_tools.dart';
 import 'package:flutter_core_base/core/errors/failure.dart';
 import 'package:flutter_core_base/core/errors/failure_l10n.dart';
 import 'package:flutter_core_base/core/extensions/context_extensions.dart';
@@ -25,6 +29,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   final _emailController = TextEditingController();
   final _passwordController = TextEditingController();
   bool _isSubmitting = false;
+  bool _isEnablingDemo = false;
 
   @override
   void dispose() {
@@ -34,7 +39,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   }
 
   Future<void> _submit() async {
-    if (!(_formKey.currentState?.validate() ?? false)) return;
+    if (_isSubmitting || _isEnablingDemo || !(_formKey.currentState?.validate() ?? false)) return;
     FocusScope.of(context).unfocus();
     setState(() => _isSubmitting = true);
 
@@ -60,6 +65,17 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   /// `errorUnauthorized` copy, which now covers a mid-session expiry and
   /// mentions re-authenticating, not first-time credentials. Every other
   /// failure (network, server, ...) keeps the shared mapping.
+  Future<void> _enableDemo() async {
+    setState(() => _isEnablingDemo = true);
+    final result = await ref.read(appConfigControllerProvider.notifier).toggleMockSdk(true);
+    if (!mounted) return;
+    setState(() => _isEnablingDemo = false);
+    result.fold(
+      (failure) => AppSnackbar.showError(context, failure.localizedMessage(context.l10n)),
+      (_) {},
+    );
+  }
+
   String _messageFor(Failure failure, AppLocalizations l10n) => switch (failure) {
     UnauthorizedFailure() => l10n.loginRejectedMessage,
     _ => failure.localizedMessage(l10n),
@@ -69,6 +85,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final textTheme = Theme.of(context).textTheme;
+    final config = ref.watch(appConfigControllerProvider).value;
+    final isMock = config?.mockSdkEnabled ?? false;
+    final canEnableDemo = DevTools.isEnabled && AppEnvironment.build == Environment.development && config != null;
 
     return Scaffold(
       body: SafeArea(
@@ -124,17 +143,27 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                             label: l10n.loginButton,
                             icon: Icons.login_rounded,
                             isLoading: _isSubmitting,
-                            onPressed: _submit,
+                            onPressed: _isEnablingDemo ? null : _submit,
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.m),
-                    Text(
-                      l10n.demoCredentialsHint,
-                      style: textTheme.bodySmall?.copyWith(color: context.colors.textHint),
-                      textAlign: TextAlign.center,
-                    ),
+                    if (isMock) ...[
+                      const SizedBox(height: AppSpacing.m),
+                      Text(
+                        l10n.demoCredentialsHint,
+                        style: textTheme.bodySmall?.copyWith(color: context.colors.textHint),
+                        textAlign: TextAlign.center,
+                      ),
+                    ] else if (canEnableDemo) ...[
+                      const SizedBox(height: AppSpacing.m),
+                      AppButton(
+                        label: l10n.enableDemoModeAction,
+                        variant: ButtonVariant.outline,
+                        isLoading: _isEnablingDemo,
+                        onPressed: _isSubmitting ? null : _enableDemo,
+                      ),
+                    ],
                   ],
                 ),
               ),
